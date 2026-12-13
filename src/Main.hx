@@ -105,6 +105,7 @@ class Main extends dn.Process {
 			Const.SCALE = M.ceil( h()/Const.AUTO_SCALE_TARGET_WID );
 		else if( Const.AUTO_SCALE_TARGET_HEI>0 )
 			Const.SCALE = M.floor( h()/Const.AUTO_SCALE_TARGET_HEI );
+		if( Const.SCALE<1 ) Const.SCALE = 1;
 		root.setScale(Const.SCALE);
 
 		overlay.size = Std.int( Const.SCALE );

@@ -28,7 +28,11 @@ class Game extends Process {
 		fx = new Fx();
 		hud = new ui.Hud();
 
+		#if js
+		startLevel(js.Browser.location.hash == "#level8" ? "level8" : "intro");
+		#else
 		startLevel("intro");
+		#end
 	}
 
 	public function nextLevel() {
