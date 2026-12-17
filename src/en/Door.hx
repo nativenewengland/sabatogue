@@ -46,6 +46,7 @@ class Door extends Entity {
 
 	override function dispose() {
 		super.dispose();
+		ALL.remove(this);
 		isOpen = true;
 		updateCollisions();
 	}

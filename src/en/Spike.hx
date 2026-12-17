@@ -23,6 +23,7 @@ class Spike extends Entity {
 
 	override function dispose() {
 		super.dispose();
+		ALL.remove(this);
 	}
 	override function postUpdate() {
 		super.postUpdate();

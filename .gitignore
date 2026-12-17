@@ -2,3 +2,4 @@
 art/export*
 bin/*.*
 *.zip
+__pycache__/

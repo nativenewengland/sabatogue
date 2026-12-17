@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabotage · Mission atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#faf6e7;--dim:#c0c9d3;--gold:#ffce67;--line:#344253;--night:#0d131d}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main,nav,header{width:min(1140px,92%);margin:auto}
+header{padding:48px 0 14px}
+h1,h2{font:900 clamp(2.1rem,5vw,4.5rem)/1.06 system-ui,sans-serif;letter-spacing:-.045em;margin:16px 0}
+h2{font-size:clamp(1.9rem,4.5vw,3rem)}
+p{color:var(--dim);margin:12px 0 18px;max-width:70ch}
+header p{margin-bottom:0}
+.tag,.play,.numbers,nav,figcaption,table,summary{font:700 14px/1.55 ui-monospace,Consolas,monospace}
+.tag,.play,nav a{text-transform:uppercase;letter-spacing:.08em}
+.tag,.numbers,footer a{color:var(--gold)}
+.tag:before{display:inline-block;content:"";width:.7em;height:.7em;background:var(--gold);margin-right:.75em}
+.objective{color:var(--ink);font-size:1.18em;margin-bottom:2px}
+.numbers{margin:6px 0 24px}
+.bar{position:sticky;top:0;background:#121d2b;z-index:2;border-block:1px solid var(--line)}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{overflow:auto;padding:8px 0}
+nav a{color:var(--dim);white-space:nowrap;text-decoration:none;padding:7px}
+nav a:hover,nav a.active,summary:hover{color:var(--gold)}
+.play,dialog button{color:var(--night);background:var(--gold);padding:10px 14px;text-decoration:none;border:0;cursor:pointer}
+.play:hover,dialog button:hover{background:white}
+section{border-bottom:1px solid var(--line);padding:36px 0;scroll-margin-top:62px}
+.pair,.gallery{display:grid;grid-template-columns:1fr 2.4fr;gap:24px;align-items:start}
+.gallery{grid-template-columns:repeat(2,1fr);margin-top:14px}
+figure{margin:0;min-width:0}
+figcaption{color:var(--dim);padding-top:6px}
+.photo{padding:0;border:1px solid var(--line);width:100%;cursor:zoom-in;display:block;background:#101c25}
+.photo:hover{border-color:var(--gold)}
+img{max-width:100%;display:block;margin:auto;image-rendering:pixelated}
+.photo img{width:100%;height:auto}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer}
+.scroll{overflow:auto}
+table{text-align:right;white-space:nowrap;border-collapse:collapse;width:100%;font-weight:400}
+td,th{padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--gold)}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--night)}
+tbody tr:nth-child(n+9){color:#a0e2d7}
+footer{padding:32px 0;color:var(--dim);font-size:14px}
+dialog{color:var(--ink);background:var(--night);border:1px solid var(--line);padding:12px;max-width:98vw;max-height:98vh}
+dialog::backdrop{background:#03070ced}
+dialog .row{margin-bottom:8px;position:sticky;top:0;background:var(--night)}
+dialog img{cursor:zoom-in;max-height:82vh;object-fit:contain}
+dialog img.zoom{max-width:none;max-height:none;cursor:zoom-out}
+@media(max-width:720px){.pair,.gallery{grid-template-columns:1fr}.pair>figure{grid-row:1}.pair div figure{max-width:380px}
+  header{padding-top:24px}.row{flex-wrap:wrap}.play{font-size:12px}section{padding-block:24px}.tag{font-size:12px}}
+</style>
+<header><span class="tag">Sabotage &nbsp; / &nbsp; Campaign 08–12</span>
+<h1>Mission atlas</h1>
+<p>These maps reveal the hidden passages and both keys. Select an image for a closer look, or launch a mission and explore it yourself.</p>
+<p>Click the game and press Space to start. Move with the arrow keys or WASD. Space grabs or uses an item, Backspace drops it and R restarts the mission.</p></header>
+<div class="bar"><nav aria-label="Missions"><!--NAV--><a href="#compare">Compare</a></nav></div>
+<main>
+<!--MISSIONS-->
+<section id="compare">
+  <span class="tag">Campaign reference</span>
+  <h2>From the original maps to the Citadel</h2>
+  <p>Map numbers follow the game files. Maps 0–5 require clearing all enemies. Maps 6 and 7 connect the campaigns. The five new missions let you leave once you find both keys and reach an exit.</p>
+  <div class="scroll">
+  <table><thead><tr><th>Map</th><th>Grid</th><th>Walkable</th><th>Areas</th><th>Loops</th><th>Choices</th><th>Enemies</th><th>Items</th><th>Locks</th><th>Detail</th><th>Tiles</th><th>Est. time</th></tr></thead>
+  <tbody><!--TABLE--></tbody></table>
+  </div>
+  <p>Areas and choices are design judgments. Loops count independent paths around obstacles. Detail measures the share of cells with overlays. Tiles counts distinct tile designs. Estimated first visits include exploration and exclude retries. A player who knows the route may finish much faster.</p>
+  <details><summary>View campaign maps 0–7</summary><div class="gallery"><!--ORIGINALS--></div></details>
+</section>
+<footer>Original Sabotage by <a href="https://deepnight.net/games/sabotage/">Sébastien Bénard</a> · Ludum Dare 45 ·
+<a href="https://github.com/nativenewengland/sabatogue/blob/game-pages/LICENSE">MIT license</a>
+<p>The floor plans show initial positions and static lighting. In-game images are browser captures.</p></footer>
+</main>
+<dialog aria-label="Expanded image"><div class="row"><span></span><button>Close ×</button></div><img alt=""></dialog>
+<script>
+const overlay = document.querySelector("dialog"), picture = overlay.querySelector("img");
+for (const button of document.querySelectorAll(".photo")) {
+  button.onclick = () => {
+    const image = button.querySelector("img");
+    picture.className = "";
+    picture.alt = image.alt;
+    picture.src = image.src;
+    overlay.querySelector("span").textContent = image.alt;
+    overlay.showModal();
+    overlay.scrollTo(0, 0);
+  };
+}
+picture.onclick = () => picture.classList.toggle("zoom");
+overlay.querySelector("button").onclick = () => overlay.close();
+overlay.onclick = event => { if (event.target === overlay) overlay.close(); };
+const links = document.querySelectorAll("nav a");
+const focusSection = () => {
+  let selected = links[0];
+  for (const link of links) if (document.querySelector(link.hash).getBoundingClientRect().top < 120) selected = link;
+  for (const link of links) link.classList.toggle("active",link === selected);
+};
+window.addEventListener("scroll",focusSection,{passive:true});
+focusSection();
+</script>
+</html>

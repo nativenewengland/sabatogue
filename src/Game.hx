@@ -29,7 +29,8 @@ class Game extends Process {
 		hud = new ui.Hud();
 
 		#if js
-		startLevel(js.Browser.location.hash == "#level8" ? "level8" : "intro");
+		var requested = js.Browser.location.hash.substr(1);
+		startLevel(~/^level(8|9|10|11|12)$/.match(requested) ? requested : "intro");
 		#else
 		startLevel("intro");
 		#end
@@ -86,7 +87,10 @@ class Game extends Process {
 		if( en.Mob.ALL.length==0 )
 			level.specialEndingCondition = true;
 
-		if( level.lid>=0 )
+		var mission = level.data.getStr("mission");
+		if( mission!="" )
+			bigText(mission);
+		else if( level.lid>=0 )
 			bigText("Level "+(level.lid+1));
 		cd.unset("levelDone");
 		hud.invalidate();
@@ -101,10 +105,16 @@ class Game extends Process {
 		tf.blendMode = Add;
 		tf.text = Std.string(str);
 		tf.textColor = c;
-		tf.x = Std.int( w()/Const.SCALE*0.5- tf.textWidth*0.5 );
-		tf.y = Std.int( h()/Const.SCALE*0.5- tf.textHeight*0.5 );
+		var available = w()/Const.SCALE;
+		var scale = Math.min(1, Math.max(1, available-16) / Math.max(1, tf.textWidth));
+		tf.setScale(scale);
+		tf.x = Std.int((available - tf.textWidth*scale)*0.5);
+		tf.y = Std.int((h()/Const.SCALE - tf.textHeight*scale)*0.5);
+		tf.alpha = 0;
 		tw.createS(tf.alpha, 1, 0.1).end( function() {
-			tw.createS(tf.alpha, 0, 1).end( tf.remove );
+			var fade = tw.createS(tf.alpha, 0, 1);
+			fade.delayMs(500);
+			fade.end(tf.remove);
 		});
 	}
 
@@ -159,6 +169,7 @@ class Game extends Process {
 				root.add(mask, Const.DP_MASK);
 				mask.scaleX = M.ceil( w()/Const.SCALE );
 				mask.scaleY = M.ceil( h()/Const.SCALE );
+				mask.alpha = 0;
 				tw.createS(mask.alpha, 1, 0.5).end( function() {
 					mask.remove();
 					nextLevel();
